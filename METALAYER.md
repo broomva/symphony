@@ -118,4 +118,4 @@ The `.control/` directory enables CI to:
 - [[CONTROL]] — Human-readable setpoints (source of truth)
 - [[docs/operations/Control Harness|Control Harness]] — Build gates and audit commands
 - [[AGENTS]] — Agent guidelines referencing the control loop
-- [[CLAUDE]] — Development conventions including control metalayer section
+- [[Agent Reference]] — Development conventions including control metalayer section

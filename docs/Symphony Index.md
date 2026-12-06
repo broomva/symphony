@@ -21,7 +21,7 @@ A Rust-based orchestration service that polls an issue tracker, creates isolated
 - [[README]] — Project overview and quickstart
 - [[SPEC]] — Canonical service specification (Draft v1)
 - [[AGENTS]] — Architecture and agent guidelines
-- [[CLAUDE]] — Development conventions and safety rules
+- [[Agent Reference]] — Development conventions and safety rules
 - [[ARCHITECTURE]] — Open core model decision (Apache 2.0 engine + proprietary SaaS)
 - [[CONTRIBUTING]] — How to contribute: build, test, extend
 

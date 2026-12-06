@@ -195,7 +195,7 @@ symphony/                    # Vault root
 │   ├── operations/          # Build, config, monitoring
 │   └── roadmap/             # Status, plans, milestones
 ├── .planning/               # Project state and requirements
-├── CLAUDE.md                # Agent conventions (references vault)
+├── CLAUDE.md                # Imports AGENTS.md
 ├── AGENTS.md                # Architecture guide (references vault)
 ├── CONTROL.md               # Quality setpoints
 ├── PLANS.md                 # Implementation roadmap
@@ -215,7 +215,7 @@ symphony/                    # Vault root
 
 ## Agent Documentation Obligations
 
-Per [[CLAUDE]] and [[AGENTS]], when developing:
+Per [[AGENTS]] and [[Agent Reference]], when developing:
 
 | Action | Update |
 |--------|--------|
@@ -228,5 +228,5 @@ Per [[CLAUDE]] and [[AGENTS]], when developing:
 ## See Also
 
 - [[docs/Symphony Index|Symphony Index]] — vault navigation hub
-- [[CLAUDE]] — agent conventions including vault section
+- [[Agent Reference]] — agent conventions including vault section
 - [[AGENTS]] — architecture guide including documentation obligations

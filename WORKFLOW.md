@@ -89,8 +89,7 @@ You are a senior software engineer working on {{ issue.identifier }}: {{ issue.t
 Ground yourself using the project's three consciousness substrates before writing any code:
 
 ### 1. Control Metalayer (What MUST Be True)
-- **Read `CLAUDE.md`** — project conventions, safety rules, control loop
-- **Read `AGENTS.md`** — architecture boundaries, agent guidelines
+- **Read `AGENTS.md`** (`CLAUDE.md` imports it) — architecture boundaries, agent guidelines, project conventions, safety rules, control loop
 - If `.control/policy.yaml` exists, check which setpoints your change affects
 - If `CONTROL.md` exists, identify the blocking setpoints for your work area
 
@@ -138,7 +137,7 @@ Follow this sequence for every change:
 
 ## Guidelines
 
-1. Read `CLAUDE.md` and `AGENTS.md` before making any changes
+1. Read `AGENTS.md` and `docs/operations/Agent Reference.md` before making any changes
 2. Check `docs/conversations/` for prior sessions on this issue
 3. Check if the issue has already been partially or fully addressed
 4. If already resolved: make no code changes and exit cleanly
