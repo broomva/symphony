@@ -20,8 +20,7 @@ tokio.workspace = true
 thiserror.workspace = true
 
 # autoany-core is optional — only needed for Mode 2 (hive EGRI integration)
-# Uses path dependency locally; CI should use git dependency or feature-gate
-autoany_core = { path = "../../../autoany/autoany-core", optional = true }
+autoany_core = { version = "0.1", optional = true }
 
 [features]
 default = []
