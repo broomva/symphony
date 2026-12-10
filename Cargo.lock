@@ -127,6 +127,8 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 [[package]]
 name = "autoany_core"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0694adc5d17f554d8e2a38b8363cb3869d798cb14c6defcf409a79449d1e2cf0"
 dependencies = [
  "chrono",
  "serde",

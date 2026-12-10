@@ -5,12 +5,6 @@ on:
     branches: [master, main]
   pull_request:
     branches: [master, main]
-    paths:
-      - '**/*.rs'
-      - '**/Cargo.toml'
-      - '**/Cargo.lock'
-      - '.github/workflows/**'
-      - 'Makefile'
   workflow_dispatch:
 
 concurrency:
@@ -62,14 +56,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check conventional commit title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          TITLE="${{ github.event.pull_request.title }}"
-          if echo "$TITLE" | grep -qE '^(feat|fix|docs|chore|refactor|test|perf|ci|style)(\(.+\))?!?:'; then
-            echo "✅ PR title follows conventional commits: $TITLE"
+          if printf '%s\n' "$PR_TITLE" | grep -qE '^(feat|fix|docs|chore|refactor|test|perf|ci|style)(\(.+\))?!?:'; then
+            printf '✅ PR title follows conventional commits: %s\n' "$PR_TITLE"
           else
-            echo "❌ PR title must follow conventional commits format:"
-            echo "   feat: description | fix: description | docs: description | etc."
-            echo "   Got: $TITLE"
+            printf '❌ PR title must follow conventional commits format:\n'
+            printf '   feat: description | fix: description | docs: description | etc.\n'
+            printf '   Got: %s\n' "$PR_TITLE"
             exit 1
           fi
 
@@ -149,36 +144,3 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
       - run: docker build -t symphony:test .
-
-  # Auto-merge: when all gates pass on a PR, enable auto-merge
-  auto-merge:
-    name: Auto-Merge
-    if: github.event_name == 'pull_request'
-    needs: [check, test, pr-lint, control-audit]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - name: Enable auto-merge
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          PR_NUM=${{ github.event.pull_request.number }}
-          AUTHOR="${{ github.event.pull_request.user.login }}"
-
-          echo "### Auto-Merge Gate" >> "$GITHUB_STEP_SUMMARY"
-          echo "All control metalayer gates passed." >> "$GITHUB_STEP_SUMMARY"
-          echo "- Check & Lint: ✅" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Tests: ✅" >> "$GITHUB_STEP_SUMMARY"
-          echo "- PR Lint: ✅" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Control Audit: ✅" >> "$GITHUB_STEP_SUMMARY"
-
-          # Enable auto-merge (squash) for the PR
-          gh pr merge "$PR_NUM" \
-            --repo "${{ github.repository }}" \
-            --auto \
-            --squash \
-            --subject "${{ github.event.pull_request.title }}" || true
-
-          echo "Auto-merge enabled for PR #${PR_NUM}" >> "$GITHUB_STEP_SUMMARY"

@@ -17,14 +17,13 @@ gh api -X PUT "repos/${REPO}/branches/${BRANCH}/protection" \
     "strict": true,
     "contexts": [
       "Check & Lint",
-      "Test",
+      "Test", "PR Lint",
       "Control Audit"
     ]
   },
   "enforce_admins": false,
-  "required_pull_request_reviews": null,
+  "required_pull_request_reviews": {"required_approving_review_count": 1, "dismiss_stale_reviews": true},
   "restrictions": null,
-  "allow_auto_merge": true,
   "required_linear_history": true,
   "allow_force_pushes": false,
   "allow_deletions": false
@@ -33,7 +32,7 @@ EOF
 
 # Enable auto-merge on the repo
 gh api -X PATCH "repos/${REPO}" \
-  --field allow_auto_merge=true \
+  --field allow_auto_merge=false \
   --field allow_squash_merge=true \
   --field squash_merge_commit_title=PR_TITLE \
   --field squash_merge_commit_message=PR_BODY \

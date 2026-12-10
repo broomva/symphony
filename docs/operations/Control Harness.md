@@ -75,7 +75,7 @@ From [[CONTROL]]:
 
 - **Always**: run `make smoke` before committing (enforced by pre-commit hook)
 - **Always**: add tests that verify spec behavior for new code
-- **Before push**: update docs per [[CLAUDE|CLAUDE.md]] "Documentation Obligations"
+- **Before push**: update docs per [[Agent Reference]] "Documentation Obligations"
 - **If smoke fails**: fix errors before proceeding (no `#[allow]` without justification)
 - **If new orchestrator state code**: verify single-authority mutation
 - **If spec ambiguity**: implement conservative interpretation, document in [[PLANS]]
@@ -96,4 +96,4 @@ From [[CONTROL]]:
 - [[CONTROL]] — full setpoint matrix (50 setpoints across 8 categories)
 - [[.planning/REQUIREMENTS|Requirements]] — spec conformance checklist
 - [[AGENTS]] — agent guidelines for development
-- [[CLAUDE]] — conventions and documentation obligations
+- [[Agent Reference]] — conventions and documentation obligations

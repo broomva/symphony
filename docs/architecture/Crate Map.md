@@ -53,7 +53,7 @@ symphony (bin)
 
 ## Conventions
 
-Per [[CLAUDE]] and [[AGENTS]]:
+Per [[AGENTS]] and [[Agent Reference]]:
 
 - Rust edition 2024, minimum rustc 1.85
 - `thiserror` for library errors, `anyhow` for application errors

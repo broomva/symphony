@@ -56,7 +56,7 @@ This repo is an Obsidian vault. All `.md` files form a wikilinked knowledge grap
 
 ### Vault map:
 ```
-Root governance:  CLAUDE.md  AGENTS.md  PLANS.md  CONTROL.md  EXTENDING.md  CONTRIBUTING.md
+Root governance:  AGENTS.md  PLANS.md  CONTROL.md  EXTENDING.md  CONTRIBUTING.md
 Docs index:       docs/Symphony Index.md
 Architecture:     docs/architecture/Crate Map.md, Domain Model.md
 Operations:       docs/operations/Control Harness.md, Configuration Reference.md
@@ -95,7 +95,7 @@ git config core.hooksPath .githooks
 - `cargo fmt --all -- --check` passes
 
 ### Before every push (agent obligation):
-- Documentation updated per the rules in CLAUDE.md "Documentation Obligations"
+- Documentation updated per "Documentation Obligations" in `docs/operations/Agent Reference.md`
 - `CONTROL.md` deviation log updated if any setpoint was relaxed
 - `docs/roadmap/Project Status.md` updated if changes are significant
 - `docs/operations/Control Harness.md` test counts updated if tests were added
@@ -118,7 +118,7 @@ The development process is grounded in three substrates that provide persistent 
 | Substrate | Source | Content |
 |-----------|--------|---------|
 | Control Metalayer | `.control/policy.yaml`, `.control/state.json` | Behavioral governance: what MUST be true |
-| Knowledge Graph | `docs/`, `CLAUDE.md`, `AGENTS.md`, `.planning/` | Declarative memory: what IS known |
+| Knowledge Graph | `docs/`, `AGENTS.md`, `.planning/` | Declarative memory: what IS known |
 | Episodic Memory | `docs/conversations/`, `~/.claude/projects/` | Episodic memory: what HAS happened |
 
 On each session start, orient by reading the control state, then the knowledge graph, then recent conversation history. See [[docs/control/Consciousness Architecture|Consciousness Architecture]] for the full design and [[docs/control/Session Protocol|Session Protocol]] for the actionable protocol.
@@ -151,6 +151,28 @@ After pushing changes, agents must handle PR review comments:
 - Path safety: always validate workspace paths stay under workspace root
 - See `EXTENDING.md` for how to add new trackers or agent runners
 
-## Self-Reference
+## Conventions
+- Rust edition 2024, minimum rustc 1.85
+- `thiserror` for library errors, `anyhow` for application errors
+- `tracing` for structured logging (never `println!` or `log`)
+- `tokio` for async runtime
+- `serde` for all serialization
+- Tests live in `#[cfg(test)] mod tests` at bottom of each file
+- State normalization: `trim().to_lowercase()` for issue state comparisons
+- Workspace keys: only `[A-Za-z0-9._-]`, replace others with `_`
 
-`CLAUDE.md` and this file (`AGENTS.md`) define how agents interact with Symphony. They are loaded at the start of every Claude Code session. If you change conventions, control harness behavior, or documentation obligations — **update these files** so the next session inherits the knowledge. This is the meta-definition that keeps the control loop coherent across sessions.
+## Safety Rules
+- Workspace paths MUST stay under workspace root (canonicalize + prefix check)
+- Coding agent cwd MUST equal the per-issue workspace path
+- Never log API tokens or secret values
+- Hook scripts run with timeout enforcement
+- `set_var`/`remove_var` require `unsafe` blocks in Rust 2024 edition
+- `SYMPHONY_API_TOKEN` — optional bearer auth for HTTP API; never commit real tokens
+
+## Detail
+
+`docs/operations/Agent Reference.md` holds the session protocol, CLI testing, PR merge policy, PR
+review loop, release process and documentation obligations. Read it before the first push.
+
+If you change conventions, control harness behavior, or documentation obligations, **update this file**
+or that one, so the next session inherits the knowledge.
