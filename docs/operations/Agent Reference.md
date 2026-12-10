@@ -152,9 +152,9 @@ Symphony's development is grounded in three consciousness substrates that provid
 
 See [[docs/control/Consciousness Architecture|Consciousness Architecture]] for the full three-substrate design and [[docs/control/Session Protocol|Session Protocol]] for the detailed protocol.
 
-## PR Merge Policy (Automated via Control Metalayer)
+## PR Merge Policy (Control Metalayer + Independent P20 Review)
 
-PRs to `master` are auto-merged when **all control metalayer gates pass**:
+PRs to `master` require **all control metalayer CI gates plus an independent P20 cross-review** before merge:
 
 | Gate | CI Job | Setpoints |
 |------|--------|-----------|
@@ -165,11 +165,11 @@ PRs to `master` are auto-merged when **all control metalayer gates pass**:
 
 **Merge flow:**
 ```
-PR opened → CI runs 4 gates → all green → auto-merge (squash)
-                             → any red → blocked, author fixes
+PR opened → CI runs 4 gates → all green + independent P20 PASS → squash-merge
+                             → any red or P20 FAIL → blocked, author fixes
 ```
 
-No manual review required for PRs that pass all gates. This works because the control metalayer setpoints are the review — if the tests, lints, and governance checks pass, the code meets the project's quality bar.
+Unverified CI-triggered auto-merge is disabled; merges occur only after required checks and an independent cross-model P20 verdict bound to the head SHA pass.
 
 To enable: run `bash scripts/setup-branch-protection.sh` once (requires admin).
 
