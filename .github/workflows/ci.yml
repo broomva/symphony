@@ -56,14 +56,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check conventional commit title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          TITLE="${{ github.event.pull_request.title }}"
-          if echo "$TITLE" | grep -qE '^(feat|fix|docs|chore|refactor|test|perf|ci|style)(\(.+\))?!?:'; then
-            echo "✅ PR title follows conventional commits: $TITLE"
+          if printf '%s\n' "$PR_TITLE" | grep -qE '^(feat|fix|docs|chore|refactor|test|perf|ci|style)(\(.+\))?!?:'; then
+            printf '✅ PR title follows conventional commits: %s\n' "$PR_TITLE"
           else
-            echo "❌ PR title must follow conventional commits format:"
-            echo "   feat: description | fix: description | docs: description | etc."
-            echo "   Got: $TITLE"
+            printf '❌ PR title must follow conventional commits format:\n'
+            printf '   feat: description | fix: description | docs: description | etc.\n'
+            printf '   Got: %s\n' "$PR_TITLE"
             exit 1
           fi
 
@@ -157,10 +158,12 @@ jobs:
       - name: Enable auto-merge
         env:
           GH_TOKEN: ${{ github.token }}
+          PR_NUM: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+          IS_DRAFT: ${{ github.event.pull_request.draft }}
         run: |
-          PR_NUM=${{ github.event.pull_request.number }}
-          AUTHOR="${{ github.event.pull_request.user.login }}"
-
           echo "### Auto-Merge Gate" >> "$GITHUB_STEP_SUMMARY"
           echo "All control metalayer gates passed." >> "$GITHUB_STEP_SUMMARY"
           echo "- Check & Lint: ✅" >> "$GITHUB_STEP_SUMMARY"
@@ -168,11 +171,24 @@ jobs:
           echo "- PR Lint: ✅" >> "$GITHUB_STEP_SUMMARY"
           echo "- Control Audit: ✅" >> "$GITHUB_STEP_SUMMARY"
 
-          # Enable auto-merge (squash) for the PR
-          gh pr merge "$PR_NUM" \
-            --repo "${{ github.repository }}" \
+          if [ "$IS_DRAFT" = "true" ]; then
+            echo "Draft PR #${PR_NUM}: auto-merge skipped." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Require an independent P20-VERDICT: PASS comment bound to HEAD_SHA before auto-merge.
+          if ! gh api --paginate "repos/${REPO}/issues/${PR_NUM}/comments" --jq '.[].body' \
+            | grep -Eq "P20-VERDICT:[[:space:]]*PASS\b.*\bsha=${HEAD_SHA}\b"; then
+            echo "Auto-merge skipped for PR #${PR_NUM}: waiting for P20-VERDICT: PASS bound to ${HEAD_SHA}." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if gh pr merge "$PR_NUM" \
+            --repo "$REPO" \
             --auto \
             --squash \
-            --subject "${{ github.event.pull_request.title }}" || true
-
-          echo "Auto-merge enabled for PR #${PR_NUM}" >> "$GITHUB_STEP_SUMMARY"
+            --subject "$PR_TITLE"; then
+            echo "Auto-merge enabled for PR #${PR_NUM}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Auto-merge request was not accepted for PR #${PR_NUM}." >> "$GITHUB_STEP_SUMMARY"
+          fi
