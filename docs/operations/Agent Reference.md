@@ -171,7 +171,7 @@ PR opened → CI runs 4 gates → all green + independent P20 PASS → squash-me
 
 Unverified CI-triggered auto-merge is disabled; merges occur only after required checks and an independent cross-model P20 verdict bound to the head SHA pass.
 
-To enable: run `bash scripts/setup-branch-protection.sh` once (requires admin).
+To configure branch protection (`Check & Lint`, `Test`, `PR Lint`, required review, auto-merge off): run `bash scripts/setup-branch-protection.sh` once (requires admin).
 
 ## PR Review Loop
 

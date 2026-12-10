@@ -17,14 +17,14 @@ gh api -X PUT "repos/${REPO}/branches/${BRANCH}/protection" \
     "strict": true,
     "contexts": [
       "Check & Lint",
-      "Test",
+      "Test", "PR Lint",
       "Control Audit"
     ]
   },
   "enforce_admins": false,
-  "required_pull_request_reviews": null,
+  "required_pull_request_reviews": {"required_approving_review_count": 1, "dismiss_stale_reviews": true},
   "restrictions": null,
-  "allow_auto_merge": true,
+  "allow_auto_merge": false,
   "required_linear_history": true,
   "allow_force_pushes": false,
   "allow_deletions": false
